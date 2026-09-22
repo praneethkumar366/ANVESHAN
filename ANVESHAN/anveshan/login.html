@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Authentication Portal — Anveshan</title>
+  <meta name="description" content="Sign in or create your Anveshan student account to track progress, save resources, and maintain daily study streaks." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>अ</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-page-wrap {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+    }
+    .auth-card-inner {
+      width: 100%;
+      max-width: 460px;
+    }
+    .form-error-msg {
+      color: #F87171;
+      font-size: 0.84rem;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">अ</span>
+          <span class="brand-name">Anveshan</span>
+          <span class="brand-tag">3D Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tracks.html">Subject Tracks</a></li>
+          <li><a href="resources.html">Resource Vault</a></li>
+          <li><a href="dashboard.html">Study Portal</a></li>
+          <li><a href="index.html#doubts">FAQ</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-auth" id="navAuth">
+            <!-- Dynamic Auth -->
+          </div>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page-wrap">
+    <div class="auth-card-inner">
+      <div class="auth-card tilt-card" id="authBox">
+        <div class="auth-header">
+          <div class="brand-mark" style="margin: 0 auto 16px; width: 44px; height: 44px; font-size: 1.4rem;">अ</div>
+          <h1 id="authTitle">Welcome to Anveshan</h1>
+          <p id="authSubtitle">Sign in to continue your personalized engineering track</p>
+        </div>
+
+        <!-- Tab switcher: Sign In vs Sign Up -->
+        <div class="auth-tabs" id="authTabs">
+          <button class="auth-tab-btn active" data-tab="login">Sign In</button>
+          <button class="auth-tab-btn" data-tab="signup">Create Account</button>
+        </div>
+
+        <!-- 1-Click Demo Login Box -->
+        <div style="margin-bottom: 24px;">
+          <button class="btn-demo-quick" id="btnQuickDemo">
+            ⚡ 1-Click Demo Login (Aryan Sharma · 3rd Year CSE)
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">College or Personal Email</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="e.g. aryan@anveshan.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPass">Password</label>
+            <input type="password" id="loginPass" class="form-input" placeholder="Enter password (e.g. password123)" required />
+            <div class="form-error-msg" id="loginError">Invalid credentials. Please check and try again.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 13px;">
+            Sign In to Dashboard →
+          </button>
+        </form>
+
+        <!-- Sign Up Form (Hidden by default) -->
+        <form class="auth-form" id="signupForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="signupName">Full Name</label>
+            <input type="text" id="signupName" class="form-input" placeholder="e.g. Priyanshu Verma" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" class="form-input" placeholder="e.g. student@college.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupBranch">Engineering Branch</label>
+            <select id="signupBranch" class="form-select" required>
+              <option value="Computer Science & Engineering">Computer Science & Engineering (CSE)</option>
+              <option value="Information Technology">Information Technology (IT)</option>
+              <option value="Artificial Intelligence & Data Science">AI & Data Science (AI/DS)</option>
+              <option value="Electronics & Communication">Electronics & Communication (ECE)</option>
+              <option value="Mechanical Engineering">Mechanical Engineering (ME)</option>
+              <option value="Electrical & Electronics">Electrical & Electronics (EEE)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupYear">Current Year / Semester</label>
+            <select id="signupYear" class="form-select" required>
+              <option value="1st Year · Sem 1/2">1st Year (Freshman)</option>
+              <option value="2nd Year · Sem 3/4">2nd Year (Sophomore)</option>
+              <option value="3rd Year · Sem 5/6" selected>3rd Year (Junior)</option>
+              <option value="4th Year · Sem 7/8">4th Year (Senior)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signupPass">Create Password</label>
+            <input type="password" id="signupPass" class="form-input" placeholder="Minimum 6 characters" minlength="6" required />
+            <div class="form-error-msg" id="signupError"></div>
+          </div>
+
+          <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 10px; padding: 13px;">
+            Create Account & Launch →
+          </button>
+        </form>
+
+        <div class="auth-demo-box">
+          <p>Demo credentials are automatically populated: <strong>aryan@anveshan.edu</strong> / <strong>password123</strong></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>© 2026 Anveshan Learning System. Crafted for curious engineers.</p>
+        <p class="footer-mark-text">अन्वेषण · Keep Exploring</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <!-- Authentication & Session Manager -->
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = document.getElementById("authTabs");
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const authTitle = document.getElementById("authTitle");
+      const authSubtitle = document.getElementById("authSubtitle");
+      const quickDemoBtn = document.getElementById("btnQuickDemo");
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("mode") === "signup") {
+        switchTab("signup");
+      }
+
+      function switchTab(mode) {
+        tabs.querySelectorAll(".auth-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === mode));
+        if (mode === "signup") {
+          loginForm.style.display = "none";
+          signupForm.style.display = "flex";
+          authTitle.textContent = "Start Your Anveshan Journey";
+          authSubtitle.textContent = "Set up your student profile and sync your subject roadmaps";
+        } else {
+          loginForm.style.display = "flex";
+          signupForm.style.display = "none";
+          authTitle.textContent = "Welcome Back to Anveshan";
+          authSubtitle.textContent = "Sign in to continue your personalized engineering track";
+        }
+      }
+
+      tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".auth-tab-btn");
+        if (!btn) return;
+        switchTab(btn.dataset.tab);
+      });
+
+      // 1-Click Demo Login
+      quickDemoBtn.addEventListener("click", () => {
+        if (window.AnveshanAuth) {
+          window.AnveshanAuth.loginAsDemo();
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 400);
+        }
+      });
+
+      // Handle Sign In Submit
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
+        const pass = document.getElementById("loginPass").value;
+        const errEl = document.getElementById("loginError");
+
+        if (window.AnveshanAuth) {
+          const res = window.AnveshanAuth.login(email, pass);
+          if (res.success) {
+            errEl.style.display = "none";
+            setTimeout(() => {
+              window.location.href = "dashboard.html";
+            }, 400);
+          } else {
+            errEl.textContent = res.message;
+            errEl.style.display = "block";
+          }
+        }
+      });
+
+      // Handle Sign Up Submit
+      signupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value;
+        const email = document.getElementById("signupEmail").value;
+        const branch = document.getElementById("signupBranch").value;
+        const year = document.getElementById("signupYear").value;
+        const pass = document.getElementById("signupPass").value;
+        const errEl = document.getElementById("signupError");
+
+        if (window.AnveshanAuth) {
+          const res = window.AnveshanAuth.register({ name, email, branch, year, password: pass });
+          if (res.success) {
+            errEl.style.display = "none";
+            setTimeout(() => {
+              window.location.href = "dashboard.html";
+            }, 400);
+          } else {
+            errEl.textContent = res.message;
+            errEl.style.display = "block";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

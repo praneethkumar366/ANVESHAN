@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anveshan — Advanced 3D B.Tech Learning Hub</title>
+  <meta name="description" content="Anveshan pulls your engineering subjects, curated free learning resources, interactive 3D trackers, and consistent study habits into one quiet screen." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>अ</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- SITE HEADER & NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">अ</span>
+          <span class="brand-name">Anveshan</span>
+          <span class="brand-tag">3D Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="tracks.html">Subject Tracks</a></li>
+          <li><a href="resources.html">Resource Vault</a></li>
+          <li><a href="dashboard.html">Study Portal</a></li>
+          <li><a href="#doubts">FAQ</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <!-- Dynamic Auth Area: Sign In or User Profile -->
+          <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn btn-sm btn-ghost">Sign In</a>
+            <a href="login.html?mode=signup" class="btn btn-sm btn-primary">Get Started</a>
+          </div>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION WITH 3D CANVAS -->
+    <div class="hero-wrapper">
+      <div class="hero-canvas-container">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+
+      <section class="hero container" id="hero">
+        <div class="hero-copy">
+          <div class="hero-badge-pill">
+            <span class="hero-badge-dot"></span> Next-Gen B.Tech Learning Hub
+          </div>
+          <h1 class="hero-title">
+            One quiet place to <span class="gradient-text">finish the syllabus</span> in 3D.
+          </h1>
+          <p class="hero-sub">
+            Say goodbye to forty browser tabs and half-written notebooks. Anveshan unifies your engineering core subjects, verified high-yield free resources, and interactive 3D progress trackers into one cohesive space.
+          </p>
+          <div class="hero-actions">
+            <a href="tracks.html" class="btn btn-primary btn-lg">Explore Subject Tracks 🚀</a>
+            <a href="resources.html" class="btn btn-ghost btn-lg">Browse Resource Vault</a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">Open Study Portal</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Core Tracks</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">120+</span>
+              <span class="stat-label">Curated Free Resources</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3D</span>
+              <span class="stat-label">Interactive Engine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-glow-core"></div>
+          <div class="card-3d card-dsa" style="--depth:65px;">
+            <div class="card-header-line">
+              <span class="card-tag">DSA</span>
+              <span class="card-pill">CS301</span>
+            </div>
+            <h4>Data Structures</h4>
+            <p>Trees, graphs, dynamic programming — the four core units that decide your placement season.</p>
+          </div>
+
+          <div class="card-3d card-os" style="--depth:35px;">
+            <div class="card-header-line">
+              <span class="card-tag">OS</span>
+              <span class="card-pill">CS402</span>
+            </div>
+            <h4>Operating Systems</h4>
+            <p>CPU scheduling, deadlocks, and virtual memory — explained without textbook fog.</p>
+          </div>
+
+          <div class="card-3d card-dbms" style="--depth:5px;">
+            <div class="card-header-line">
+              <span class="card-tag">DBMS</span>
+              <span class="card-pill">CS403</span>
+            </div>
+            <h4>Database Systems</h4>
+            <p>Normal forms, ACID transactions, and indexing with the exact queries interviewers ask.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROBLEM & MOTIVATION STRIP -->
+    <section class="problem-strip">
+      <div class="container problem-content">
+        <p class="problem-quote">
+          "Twelve open tabs, three half-finished PDFs, one 3-hour YouTube video at 1.75x speed — 
+          <strong>and still no idea which unit you're actually behind on.</strong>"
+        </p>
+        <a href="tracks.html" class="problem-cta-link">Fix your roadmap today →</a>
+      </div>
+    </section>
+
+    <!-- SUBJECT TRACKS SECTION -->
+    <section class="tracks section-spacing container" id="tracks">
+      <div class="section-head">
+        <span class="section-tag">ENGINEERING CURRICULUM</span>
+        <h2>Your Subject Tracks</h2>
+        <p>Tilt any card to feel the 3D depth. Slide the progress bar to log your status — saved automatically across sessions.</p>
+      </div>
+
+      <div class="track-grid" id="trackGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="tracks.html" class="btn btn-primary btn-lg">Open Detailed Syllabus & Checklists →</a>
+      </div>
+    </section>
+
+    <!-- RESOURCE VAULT SECTION -->
+    <section class="resources section-spacing container" id="resources">
+      <div class="section-head">
+        <span class="section-tag">CURATED VAULT</span>
+        <h2>The Engineering Resource Vault</h2>
+        <p>One exceptional resource beats ten mediocre playlists. Filter by format and bookmark directly to your library.</p>
+      </div>
+
+      <div class="resource-controls">
+        <div class="filter-bar" style="justify-content: center;">
+          <div class="tabs-group" id="resourceTabs">
+            <button class="filter-tab active" data-filter="all">All Formats</button>
+            <button class="filter-tab" data-filter="video">Video Lectures</button>
+            <button class="filter-tab" data-filter="article">Reading & Notes</button>
+            <button class="filter-tab" data-filter="practice">Practice Sets</button>
+            <button class="filter-tab" data-filter="cheatsheet">Cheat Sheets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="resource-grid" id="resourceGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="resources.html" class="btn btn-ghost btn-lg">Explore Full Resource Directory & Search →</a>
+      </div>
+    </section>
+
+    <!-- DAILY STUDY STREAK SECTION -->
+    <section class="streak section-spacing container" id="streak">
+      <div class="streak-card tilt-card">
+        <div class="streak-ring-wrap">
+          <div class="streak-ring" id="streakRing">
+            <div class="streak-ring-inner">
+              <span class="streak-count" id="streakCount">0</span>
+              <span class="streak-unit">day streak</span>
+            </div>
+          </div>
+        </div>
+        <div class="streak-copy">
+          <span class="section-tag">ACCOUNTABILITY SYSTEM</span>
+          <h2>Consistency Beats Intensity.</h2>
+          <p>Tap in once a day after a genuine 45-minute study block. No spam, no push notifications — just a clean mathematical ring that preserves the momentum you've earned.</p>
+          <div class="streak-action-row">
+            <button class="btn btn-primary btn-lg" id="streakBtn">⚡ I Studied Today</button>
+            <a href="dashboard.html" class="btn btn-ghost">View Study Dashboard</a>
+          </div>
+          <p class="streak-note" id="streakNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOUBT CORNER ACCORDION -->
+    <section class="doubts section-spacing container" id="doubts">
+      <div class="section-head">
+        <span class="section-tag">COMMON HURDLES</span>
+        <h2>Doubt Corner</h2>
+        <p>The questions every engineering batch wrestles with in their semester — answered once, realistically.</p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <span class="brand-mark">अ</span>
+            <span class="brand-name">Anveshan</span>
+          </a>
+          <p>
+            An advanced, distraction-free study operating system designed for Indian B.Tech students to systematically conquer their semester syllabus and placements.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h5>Curriculum</h5>
+            <ul>
+              <li><a href="tracks.html#dsa">Data Structures & Algo</a></li>
+              <li><a href="tracks.html#os">Operating Systems</a></li>
+              <li><a href="tracks.html#dbms">DBMS & SQL</a></li>
+              <li><a href="tracks.html#cn">Computer Networks</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Platforms</h5>
+            <ul>
+              <li><a href="resources.html">Resource Vault</a></li>
+              <li><a href="dashboard.html">Study Pomodoro Portal</a></li>
+              <li><a href="login.html">Student Sign In</a></li>
+              <li><a href="login.html?mode=demo">1-Click Demo Login</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Community</h5>
+            <ul>
+              <li><a href="#doubts">Doubt Corner FAQ</a></li>
+              <li><a href="#streak">Daily Study Streak</a></li>
+              <li><a href="tracks.html">Unit Checklists</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Anveshan Learning System. Crafted for curious engineers.</p>
+        <p class="footer-mark-text">अन्वेषण · Keep Exploring</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Three.js CDN (for 3D particle constellation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Interactive 3D Scene Engine -->
+  <script src="js/three-scene.js"></script>
+  <!-- Authentication & Session Manager -->
+  <script src="js/auth.js"></script>
+  <!-- Main Page Interactivity -->
+  <script src="js/script.js"></script>
+</body>
+</html>

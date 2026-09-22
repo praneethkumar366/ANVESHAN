@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Vault — Anveshan</title>
+  <meta name="description" content="Curated free engineering video courses, university lecture notes, cheat sheets, and coding interview practice banks." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>अ</text></svg>" />
+
+  
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .vault-header {
+      padding: 60px 0 36px;
+      text-align: center;
+    }
+    .vault-search-area {
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .search-meta-count {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    .res-card-full {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">अ</span>
+          <span class="brand-name">Anveshan</span>
+          <span class="brand-tag">3D Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tracks.html">Subject Tracks</a></li>
+          <li><a href="resources.html" class="active">Resource Vault</a></li>
+          <li><a href="dashboard.html">Study Portal</a></li>
+          <li><a href="index.html#doubts">FAQ</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-auth" id="navAuth">
+            <!-- Dynamic Auth -->
+          </div>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container section-spacing" style="padding-top: 20px;">
+      <div class="vault-header">
+        <span class="section-tag">CURATED FREE KNOWLEDGE</span>
+        <h1>The Engineering Resource Vault</h1>
+        <p style="max-width: 620px; margin: 12px auto 0; color: var(--muted);">
+          Hand-picked video playlists, standard lecture notes, cheat sheets, and practice sets. Bookmark any item directly to your personal study dashboard.
+        </p>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="vault-search-area">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="vaultSearchInput" placeholder="Search by topic, keyword, or course title (e.g. 'Dijkstra', 'SQL', 'OS notes')..." autocomplete="off" />
+        </div>
+        <p class="search-meta-count" id="resultsCount">Showing all curated resources</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="resource-controls" style="margin-bottom: 36px;">
+        <div class="filter-bar" style="justify-content: center;">
+          <div class="tabs-group" id="vaultTabs">
+            <button class="filter-tab active" data-filter="all">All Formats</button>
+            <button class="filter-tab" data-filter="video">Video Courses</button>
+            <button class="filter-tab" data-filter="article">Lecture Notes</button>
+            <button class="filter-tab" data-filter="practice">Practice Banks</button>
+            <button class="filter-tab" data-filter="cheatsheet">Cheat Sheets</button>
+            <button class="filter-tab" data-filter="book">Standard Texts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Grid -->
+      <div class="resource-grid" id="vaultGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>© 2026 Anveshan Learning System. Curated for curious engineers.</p>
+        <p class="footer-mark-text">अन्वेषण · Keep Exploring</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <!-- Authentication & Session Manager -->
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Expanded curated database with verified high quality resources
+    const VAULT_ITEMS = [
+      { id: "res_abdulbari_dsa", title: "Abdul Bari — Algorithms Masterclass", sub: "Step-by-step mathematical tracing of sorting, greedy, DP, and graphs.", kind: "video", subject: "DSA", tag: "Placements", url: "https://www.youtube.com/results?search_query=abdul+bari+data+structures" },
+      { id: "res_silberschatz_os", title: "Silberschatz OS Concepts Summary", sub: "Crystal-clear chapter summaries for process scheduling, deadlocks, and virtual memory.", kind: "article", subject: "Operating Systems", tag: "Exams", url: "https://www.geeksforgeeks.org/operating-systems/" },
+      { id: "res_leetcode150", title: "LeetCode Top Interview 150", sub: "The industry standard problem set covering all fundamental algorithmic patterns.", kind: "practice", subject: "DSA", tag: "Placements", url: "https://leetcode.com/studyplan/top-interview-150/" },
+      { id: "res_sql_joins", title: "SQL Joins & Normalization Sheet", sub: "High-resolution diagram comparing INNER, LEFT, RIGHT, FULL joins and 1NF to BCNF rules.", kind: "cheatsheet", subject: "DBMS", tag: "Quick Ref", url: "https://www.geeksforgeeks.org/sql-join-set-1-inner-left-right-and-full-joins/" },
+      { id: "res_kurose_cn", title: "Jim Kurose — Computer Networks Lectures", sub: "Lectures by the co-author of Computer Networking: A Top-Down Approach.", kind: "video", subject: "Computer Networks", tag: "Top-Tier", url: "https://www.youtube.com/results?search_query=computer+networks+kurose+lectures" },
+      { id: "res_gate_dbms", title: "GATE Overflow DBMS Question Bank", sub: "Over 200 previous year standard questions with crowdsourced verified solutions.", kind: "practice", subject: "DBMS", tag: "GATE", url: "https://gateoverflow.in/" },
+      { id: "res_bigo_cheatsheet", title: "Big-O Time & Space Complexity Chart", sub: "Interactive reference chart for every common data structure operation and sort.", kind: "cheatsheet", subject: "DSA", tag: "Reference", url: "https://www.bigocheatsheet.com/" },
+      { id: "res_3b1b_linalg", title: "3Blue1Brown — Essence of Linear Algebra", sub: "Legendary visual animations of matrix transformations, determinants, and eigenspaces.", kind: "video", subject: "Mathematics", tag: "Visual", url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" },
+      { id: "res_andrewng_ml", title: "Andrew Ng — Machine Learning Specialization", sub: "The gold standard introduction to supervised learning, gradient descent, and neural nets.", kind: "video", subject: "Machine Learning", tag: "Foundations", url: "https://www.coursera.org/specializations/machine-learning-introduction" },
+      { id: "res_striver_sde", title: "Striver's SDE Sheet (Take U Forward)", sub: "180 most frequently asked coding interview problems with unit-by-unit video walkthroughs.", kind: "practice", subject: "DSA", tag: "Placement Prep", url: "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/" },
+      { id: "res_tanenbaum_os", title: "Modern Operating Systems — Tanenbaum", sub: "Authoritative reference text on distributed systems, virtualization, and OS design.", kind: "book", subject: "Operating Systems", tag: "Textbook", url: "https://en.wikipedia.org/wiki/Modern_Operating_Systems" },
+      { id: "res_mit_math", title: "MIT 18.06 — Gilbert Strang Linear Algebra", sub: "Full semester video lecture series from MIT OpenCourseWare by Prof. Strang.", kind: "video", subject: "Mathematics", tag: "University", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" },
+      { id: "res_neil_cn_notes", title: "Stanford CS144 Computer Networking Notes", sub: "Rigorous lecture handouts on TCP sliding windows, internet routing, and congestion.", kind: "article", subject: "Computer Networks", tag: "Advanced", url: "https://cs144.github.io/" },
+      { id: "res_sqlzoo", title: "SQLZoo Interactive Query Sandbox", sub: "Hands-on browser-based SQL tutor with real database instances and instant feedback.", kind: "practice", subject: "DBMS", tag: "Interactive", url: "https://sqlzoo.net/" },
+      { id: "res_fastai", title: "Practical Deep Learning for Coders (fast.ai)", sub: "Top-down approach to training modern deep learning vision and NLP models in PyTorch.", kind: "video", subject: "Machine Learning", tag: "Hands-on", url: "https://course.fast.ai/" }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      let currentFilter = "all";
+      let currentQuery = "";
+
+      const searchInput = document.getElementById("vaultSearchInput");
+      const tabsWrap = document.getElementById("vaultTabs");
+
+      function renderVault() {
+        const grid = document.getElementById("vaultGrid");
+        const countEl = document.getElementById("resultsCount");
+
+        const filtered = VAULT_ITEMS.filter((item) => {
+          const matchesFilter = currentFilter === "all" || item.kind === currentFilter;
+          const matchesQuery = currentQuery === "" || 
+            item.title.toLowerCase().includes(currentQuery) ||
+            item.sub.toLowerCase().includes(currentQuery) ||
+            item.subject.toLowerCase().includes(currentQuery) ||
+            item.tag.toLowerCase().includes(currentQuery);
+          return matchesFilter && matchesQuery;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${VAULT_ITEMS.length} resources`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size: 2.5rem; margin-bottom: 12px;">🔎</div>
+              <h3>No resources found matching "${currentQuery}"</h3>
+              <p>Try searching for a broader term like "DSA", "OS", "Math", or switch filters.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = "";
+        filtered.forEach((r) => {
+          const isSaved = window.AnveshanAuth ? window.AnveshanAuth.isBookmarked(r.id) : false;
+
+          const card = document.createElement("div");
+          card.className = "resource-card tilt-card res-card-full";
+          card.innerHTML = `
+            <div>
+              <div class="res-header-row">
+                <span class="resource-kind-badge kind-${r.kind}">${labelForKind(r.kind)}</span>
+                <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-id="${r.id}" aria-label="Bookmark resource" title="${isSaved ? "Remove bookmark" : "Save to library"}">
+                  ${isSaved ? "★" : "☆"}
+                </button>
+              </div>
+              <h3 class="resource-title" style="font-size: 1.15rem;">${r.title}</h3>
+              <p class="resource-sub">${r.sub}</p>
+            </div>
+
+            <div class="resource-card-footer">
+              <div>
+                <span class="res-subject-tag" style="font-weight: 600; color: var(--accent);">${r.subject}</span>
+                <span style="font-size: 0.75rem; color: var(--muted); margin-left: 6px;">· ${r.tag}</span>
+              </div>
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost" style="border-radius: 6px; padding: 6px 12px;">
+                Open ↗
+              </a>
+            </div>
+          `;
+
+          if (window.attachAdvancedTilt) {
+            window.attachAdvancedTilt(card, 8);
+          }
+
+          const bookmarkBtn = card.querySelector(".bookmark-btn");
+          bookmarkBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.AnveshanAuth) {
+              const nowSaved = window.AnveshanAuth.toggleBookmark(r);
+              bookmarkBtn.classList.toggle("saved", nowSaved);
+              bookmarkBtn.innerHTML = nowSaved ? "★" : "☆";
+              bookmarkBtn.title = nowSaved ? "Remove bookmark" : "Save to library";
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      renderVault();
+
+      // Search input handler
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          currentQuery = e.target.value.trim().toLowerCase();
+          renderVault();
+        });
+      }
+
+      // Filter tabs handler
+      if (tabsWrap) {
+        tabsWrap.addEventListener("click", (e) => {
+          const btn = e.target.closest(".filter-tab");
+          if (!btn) return;
+
+          tabsWrap.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+          btn.classList.add("active");
+
+          currentFilter = btn.dataset.filter;
+          renderVault();
+        });
+      }
+    });
+
+    function labelForKind(kind) {
+      const map = {
+        video: "Video Lecture",
+        article: "Lecture Notes",
+        practice: "Practice Set",
+        cheatsheet: "Cheat Sheet",
+        book: "Standard Book",
+      };
+      return map[kind] || kind;
+    }
+  </script>
+</body>
+</html>

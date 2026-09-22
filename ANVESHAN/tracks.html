@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Tracks & Syllabus — Anveshan</title>
+  <meta name="description" content="Unit-by-unit engineering syllabus checklists and real-time progress tracking for B.Tech students." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>अ</text></svg>" />
+
+  
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .tracks-header {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .tracks-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .subject-detail-card {
+      margin-bottom: 36px;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      scroll-margin-top: 100px;
+    }
+    .subject-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .subject-title-area h2 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+    .subject-meta-tags {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .subject-pct-badge {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      padding: 8px 16px;
+      background: rgba(76, 201, 192, 0.1);
+      border: 1px solid rgba(76, 201, 192, 0.25);
+      border-radius: var(--radius);
+    }
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .unit-box {
+      background: rgba(10, 14, 23, 0.5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+    .unit-box:hover {
+      border-color: var(--border-bright);
+      background: rgba(10, 14, 23, 0.7);
+    }
+    .unit-box-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .unit-box-title span.badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .unit-topic-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 0.88rem;
+      color: var(--muted-light);
+    }
+    .unit-topic-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+    .unit-topic-row.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">अ</span>
+          <span class="brand-name">Anveshan</span>
+          <span class="brand-tag">3D Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tracks.html" class="active">Subject Tracks</a></li>
+          <li><a href="resources.html">Resource Vault</a></li>
+          <li><a href="dashboard.html">Study Portal</a></li>
+          <li><a href="index.html#doubts">FAQ</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-auth" id="navAuth">
+            <!-- Dynamic Auth -->
+          </div>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="tracks-header">
+        <span class="section-tag">ENGINEERING SYLLABUS ROADMAP</span>
+        <h1>Subject Tracks & Unit Checklists</h1>
+        <p style="max-width: 600px; margin: 12px auto 0; color: var(--muted);">
+          Check off topics as you finish them. Your syllabus completion percentage recalculates in real-time and persists in your study profile.
+        </p>
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="tracks-filter-bar" id="tracksFilter">
+        <button class="filter-tab active" data-filter="all">All 6 Subjects</button>
+        <button class="filter-tab" data-filter="core">Core Programming & DSA</button>
+        <button class="filter-tab" data-filter="systems">Systems & Databases</button>
+        <button class="filter-tab" data-filter="math">Math & AI</button>
+      </div>
+
+      <!-- Subjects Container -->
+      <div id="subjectsContainer">
+        <!-- Populated dynamically with full unit checklists -->
+      </div>
+    </div>
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>© 2026 Anveshan Learning System. Crafted for curious engineers.</p>
+        <p class="footer-mark-text">अन्वेषण · Keep Exploring</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <!-- Authentication & Session Manager -->
+  <script src="js/auth.js"></script>
+  <script>
+    // Comprehensive syllabus database with 5 units each
+    const DETAILED_TRACKS = [
+      {
+        id: "dsa",
+        code: "CS301",
+        category: "core",
+        name: "Data Structures & Algorithms",
+        desc: "Foundational data structures, algorithmic design patterns, time complexity proofs, and coding interview staples.",
+        units: [
+          { name: "Unit 1: Fundamentals & Linear Structures", topics: ["Asymptotic Big-O Analysis", "Arrays & Two-Pointer Techniques", "Singly & Doubly Linked Lists", "Stack Applications (Infix to Postfix)", "Circular & Priority Queues"] },
+          { name: "Unit 2: Trees & Hierarchical Structures", topics: ["Binary Tree Traversals (BFS/DFS)", "Binary Search Trees (BST)", "AVL Trees & Rotations", "Binary Heaps & HeapSort", "Trie Data Structure for Strings"] },
+          { name: "Unit 3: Graphs & Network Flows", topics: ["Graph Representation (Adj Matrix/List)", "BFS and DFS Applications", "Dijkstra's Shortest Path", "Bellman-Ford & Floyd-Warshall", "Minimum Spanning Tree (Kruskal/Prim)"] },
+          { name: "Unit 4: Dynamic Programming & Greedy", topics: ["Memoization vs Tabulation", "0/1 Knapsack Problem", "Longest Common Subsequence (LCS)", "Matrix Chain Multiplication", "Greedy Activity Selection"] },
+          { name: "Unit 5: Advanced Topics & Placement Prep", topics: ["Disjoint Set Union (DSU)", "Segment Trees Basics", "Bit Manipulation Tricks", "Sliding Window Maximum", "Top 50 Placement Problem Patterns"] }
+        ]
+      },
+      {
+        id: "os",
+        code: "CS402",
+        category: "systems",
+        name: "Operating Systems",
+        desc: "Kernel architecture, process lifecycle, CPU scheduling, synchronization primitives, virtual memory, and storage management.",
+        units: [
+          { name: "Unit 1: OS Overview & Kernel Design", topics: ["Dual-Mode Operations & System Calls", "Monolithic vs Microkernel Architectures", "Process Control Block (PCB)", "Process State Transitions", "Inter-Process Communication (IPC)"] },
+          { name: "Unit 2: CPU Scheduling & Threads", topics: ["Preemptive vs Non-Preemptive", "FCFS, SJF, and Round Robin Algorithms", "Multi-Level Feedback Queues", "User-Level vs Kernel-Level Threads", "Real-Time Scheduling Constraints"] },
+          { name: "Unit 3: Concurrency & Deadlocks", topics: ["Critical Section Problem & Peterson's Solution", "Semaphores & Mutex Locks", "Classic Problems (Dining Philosophers)", "Deadlock Necessary Conditions", "Banker's Algorithm for Avoidance"] },
+          { name: "Unit 4: Memory Management & Paging", topics: ["Logical vs Physical Address Space", "Paging & Multi-Level Page Tables", "Translation Lookaside Buffer (TLB)", "Virtual Memory & Demand Paging", "Page Replacement (FIFO, LRU, Optimal)"] },
+          { name: "Unit 5: File Systems & Disk I/O", topics: ["File Allocation Methods (Indexed, Linked)", "Directory Structures & Inodes", "Disk Scheduling (SCAN, C-SCAN, LOOK)", "RAID Storage Levels", "Security & Access Control Lists"] }
+        ]
+      },
+      {
+        id: "dbms",
+        code: "CS403",
+        category: "systems",
+        name: "Database Management Systems",
+        desc: "Relational data modeling, relational algebra, SQL optimization, schema normalization, transaction management, and indexing.",
+        units: [
+          { name: "Unit 1: Data Modeling & Architecture", topics: ["Three-Schema Architecture & Independence", "Entity-Relationship (ER) Modeling", "Specialization, Generalization, Aggregation", "Relational Model Constraints", "Relational Algebra Operations"] },
+          { name: "Unit 2: SQL & Advanced Queries", topics: ["DDL, DML, DCL, and TCL Statements", "Complex Joins (Inner, Outer, Self)", "Nested Subqueries & Correlated Queries", "Aggregate Functions & Group By / Having", "Views, Triggers, and Stored Procedures"] },
+          { name: "Unit 3: Normalization & Schema Design", topics: ["Functional Dependencies & Closure", "First Normal Form (1NF)", "Second Normal Form (2NF)", "Third Normal Form (3NF)", "Boyce-Codd Normal Form (BCNF)"] },
+          { name: "Unit 4: Transaction Processing & ACID", topics: ["ACID Properties Explained", "Schedules & Conflict Serializability", "View Serializability", "Recoverable & Cascadeless Schedules", "Two-Phase Locking (2PL) Protocol"] },
+          { name: "Unit 5: Storage, Indexing & NoSQL", topics: ["B-Trees and B+ Trees Indexing", "Static & Dynamic Hashing", "Query Optimization Fundamentals", "CAP Theorem in Distributed DBs", "Introduction to MongoDB & Document Stores"] }
+        ]
+      },
+      {
+        id: "cn",
+        code: "CS501",
+        category: "systems",
+        name: "Computer Networks",
+        desc: "Physical transmission, data link framing, IP subnetting, routing algorithms, transport congestion control, and application protocols.",
+        units: [
+          { name: "Unit 1: Fundamentals & Physical Layer", topics: ["OSI 7-Layer vs TCP/IP Protocol Model", "Packet Switching vs Circuit Switching", "Transmission Media (Twisted Pair, Fiber)", "Shannon Channel Capacity & Nyquist Rate", "Modulation & Multiplexing (FDM, TDM)"] },
+          { name: "Unit 2: Data Link Layer & Framing", topics: ["Error Detection (CRC, Checksum, Parity)", "Sliding Window Protocols (Go-Back-N, SR)", "CSMA/CD & Ethernet Standard (802.3)", "MAC Addresses & Address Resolution (ARP)", "Switching & Spanning Tree Protocol (STP)"] },
+          { name: "Unit 3: Network Layer & Routing", topics: ["IPv4 Addressing & Classless CIDR Subnetting", "IPv6 Packet Header Format", "Distance Vector Routing (RIP)", "Link State Routing (OSPF)", "Border Gateway Protocol (BGP) Basics"] },
+          { name: "Unit 4: Transport Layer & Reliability", topics: ["TCP vs UDP Header Comparison", "Three-Way Handshake & Connection Teardown", "TCP Flow Control (Sliding Window)", "TCP Congestion Control (Slow Start, AIMD)", "Socket Programming Fundamentals"] },
+          { name: "Unit 5: Application Layer & Security", topics: ["DNS (Domain Name System) Hierarchies", "HTTP/1.1 vs HTTP/2 vs HTTP/3", "SMTP, POP3, and IMAP Mail Protocols", "Symmetric vs Asymmetric Encryption", "TLS/SSL Handshake & HTTPS"] }
+        ]
+      },
+      {
+        id: "maths",
+        code: "MA201",
+        category: "math",
+        name: "Engineering Mathematics",
+        desc: "Linear algebra, matrix decompositions, vector calculus, differential equations, and probability distributions for computer science.",
+        units: [
+          { name: "Unit 1: Linear Algebra & Matrices", topics: ["Matrix Rank & Reduced Row Echelon Form", "Eigenvalues & Eigenvectors Calculation", "Cayley-Hamilton Theorem", "Diagonalization of Matrices", "Singular Value Decomposition (SVD) Intuition"] },
+          { name: "Unit 2: Multivariable Calculus", topics: ["Partial Derivatives & Chain Rule", "Gradient, Divergence, and Curl", "Taylor's Series for Two Variables", "Maxima & Minima with Lagrange Multipliers", "Multiple Integrals (Double & Triple)"] },
+          { name: "Unit 3: Differential Equations", topics: ["First Order Ordinary Differential Equations", "Second Order Linear ODEs with Constant Coeffs", "Cauchy-Euler Equations", "Method of Variation of Parameters", "Laplace Transforms & Inverses"] },
+          { name: "Unit 4: Fourier Series & Transforms", topics: ["Periodic Functions & Euler's Formulas", "Fourier Sine and Cosine Series", "Half-Range Fourier Expansions", "Fourier Integral Theorem", "Fast Fourier Transform (FFT) Concept"] },
+          { name: "Unit 5: Probability & Random Variables", topics: ["Conditional Probability & Bayes' Theorem", "Discrete Distributions (Binomial, Poisson)", "Continuous Distributions (Normal, Exponential)", "Joint Probability & Covariance", "Central Limit Theorem (CLT)"] }
+        ]
+      },
+      {
+        id: "ml",
+        code: "AI502",
+        category: "math",
+        name: "Machine Learning Basics",
+        desc: "Supervised and unsupervised learning, mathematical optimization, gradient descent, neural networks, and model evaluation.",
+        units: [
+          { name: "Unit 1: Foundations & Regression", topics: ["Supervised vs Unsupervised vs RL", "Linear Regression & Ordinary Least Squares", "Gradient Descent & Learning Rate Tuning", "Polynomial Regression & Overfitting", "Ridge & Lasso Regularization (L1/L2)"] },
+          { name: "Unit 2: Classification Algorithms", topics: ["Logistic Regression & Sigmoid Function", "Decision Trees & Information Gain (Entropy)", "Random Forests & Bagging Ensembles", "K-Nearest Neighbors (KNN)", "Support Vector Machines (SVM & Kernels)"] },
+          { name: "Unit 3: Clustering & Dimensionality Reduction", topics: ["K-Means Clustering & Elbow Method", "Hierarchical Agglomerative Clustering", "Principal Component Analysis (PCA)", "t-SNE for High-Dimensional Visualization", "DBSCAN Density-Based Clustering"] },
+          { name: "Unit 4: Neural Networks & Deep Learning", topics: ["Perceptron Architecture & Activation Functions", "Multi-Layer Perceptrons (MLP)", "Backpropagation & Chain Rule of Derivatives", "Loss Functions (Cross-Entropy, MSE)", "Optimizers (SGD, Momentum, Adam)"] },
+          { name: "Unit 5: Model Evaluation & Best Practices", topics: ["Confusion Matrix, Precision, Recall, F1", "ROC Curves & AUC Score", "K-Fold Cross-Validation Strategy", "Bias-Variance Tradeoff Analysis", "Feature Engineering & Data Scaling Pipelines"] }
+        ]
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTracks("all");
+      setupFilterTabs();
+    });
+
+    function getCompletedTopics() {
+      try {
+        return JSON.parse(localStorage.getItem("anveshan_completed_topics")) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCompletedTopics(data) {
+      localStorage.setItem("anveshan_completed_topics", JSON.stringify(data));
+    }
+
+    function calculateSubjectPct(subject) {
+      const completed = getCompletedTopics();
+      let total = 0;
+      let done = 0;
+
+      subject.units.forEach((unit, uIdx) => {
+        unit.topics.forEach((topic, tIdx) => {
+          total++;
+          const key = `${subject.id}_u${uIdx}_t${tIdx}`;
+          if (completed[key]) done++;
+        });
+      });
+
+      return total > 0 ? Math.round((done / total) * 100) : 0;
+    }
+
+    function renderTracks(filterCategory) {
+      const container = document.getElementById("subjectsContainer");
+      container.innerHTML = "";
+
+      const completed = getCompletedTopics();
+      const progressStore = JSON.parse(localStorage.getItem("anveshan_progress") || "{}");
+
+      const filtered = filterCategory === "all" 
+        ? DETAILED_TRACKS 
+        : DETAILED_TRACKS.filter(s => s.category === filterCategory);
+
+      filtered.forEach((subject) => {
+        // Calculate percent based on completed checkboxes, or fallback to saved slider value
+        const checkboxPct = calculateSubjectPct(subject);
+        const currentPct = checkboxPct > 0 ? checkboxPct : (progressStore[subject.id] || 25);
+
+        const card = document.createElement("div");
+        card.className = "subject-detail-card tilt-card";
+        card.id = subject.id;
+
+        let unitsHtml = "";
+        subject.units.forEach((unit, uIdx) => {
+          let topicsHtml = "";
+          unit.topics.forEach((topic, tIdx) => {
+            const key = `${subject.id}_u${uIdx}_t${tIdx}`;
+            const isDone = !!completed[key];
+            topicsHtml += `
+              <div class="unit-topic-row ${isDone ? "checked" : ""}">
+                <input type="checkbox" id="${key}" data-subject="${subject.id}" data-key="${key}" ${isDone ? "checked" : ""} />
+                <label for="${key}"><span>${topic}</span></label>
+              </div>
+            `;
+          });
+
+          unitsHtml += `
+            <div class="unit-box">
+              <div class="unit-box-title">
+                ${unit.name.split(":")[0]}
+                <span class="badge">${unit.topics.length} topics</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">${unit.name.split(":")[1] || ""}</div>
+              ${topicsHtml}
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="subject-banner">
+            <div class="subject-title-area">
+              <div class="subject-meta-tags">
+                <span class="track-code-badge">${subject.code}</span>
+                <span class="track-sem-badge">5 Standard Modules</span>
+              </div>
+              <h2>${subject.name}</h2>
+              <p style="color: var(--muted); max-width: 650px; font-size: 0.92rem;">${subject.desc}</p>
+            </div>
+            <div style="text-align: right;">
+              <div class="subject-pct-badge" id="pct_${subject.id}">${currentPct}%</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">Syllabus Mastery</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-bg" style="margin-bottom: 24px; height: 10px;">
+            <div class="progress-bar-fill" id="fill_${subject.id}" style="width: ${currentPct}%;"></div>
+          </div>
+
+          <div class="units-grid">
+            ${unitsHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Attach checkbox listeners
+      container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const key = e.target.dataset.key;
+          const subId = e.target.dataset.subject;
+          const row = e.target.closest(".unit-topic-row");
+
+          const allCompleted = getCompletedTopics();
+          if (e.target.checked) {
+            allCompleted[key] = true;
+            row.classList.add("checked");
+          } else {
+            delete allCompleted[key];
+            row.classList.remove("checked");
+          }
+          saveCompletedTopics(allCompleted);
+
+          // Recalculate percent for this subject
+          const targetSub = DETAILED_TRACKS.find((s) => s.id === subId);
+          if (targetSub) {
+            const newPct = calculateSubjectPct(targetSub);
+            const badge = document.getElementById(`pct_${subId}`);
+            const fill = document.getElementById(`fill_${subId}`);
+            if (badge) badge.textContent = `${newPct}%`;
+            if (fill) fill.style.width = `${newPct}%`;
+
+            // Sync with anveshan_progress
+            const pStore = JSON.parse(localStorage.getItem("anveshan_progress") || "{}");
+            pStore[subId] = newPct;
+            localStorage.setItem("anveshan_progress", JSON.stringify(pStore));
+
+            if (window.AnveshanAuth) {
+              window.AnveshanAuth.showToast(`Updated ${targetSub.name} progress to ${newPct}%!`, "info");
+            }
+          }
+        });
+      });
+    }
+
+    function setupFilterTabs() {
+      const wrap = document.getElementById("tracksFilter");
+      if (!wrap) return;
+
+      wrap.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-tab");
+        if (!btn) return;
+
+        wrap.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        renderTracks(filter);
+      });
+    }
+  </script>
+</body>
+</html>
